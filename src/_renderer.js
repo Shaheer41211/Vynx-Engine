@@ -1,4 +1,4 @@
-// Disable eval()
+﻿// Disable eval()
 window.eval = global.eval = function () {
     throw new Error("eval() is disabled for security reasons.");
 };
@@ -206,6 +206,10 @@ window.audioManager = new AudioManager();
 // See #223
 electron.remote.app.focus();
 
+const _bootLog = fs.readFileSync(path.join(__dirname, "assets", "misc", "boot_log.txt")).toString().split('\n');
+
+let _audioTick = 0;
+let _bootAudioFullVol = true;
 let i = 0;
 if (window.settings.nointro || window.settings.nointroOverride) {
     initGraphicalErrorHandling();
@@ -217,104 +221,123 @@ if (window.settings.nointro || window.settings.nointroOverride) {
     displayLine();
 }
 
-// Startup boot log
+// Startup boot log - Vynx Engine sequence
+// Sound sync: every line plays a fresh stdout tick.
+// During fast streaming, Howl volume is attenuated so overlapping
+// tails don't distort; full volume is restored on section pauses.
 function displayLine() {
     let bootScreen = document.getElementById("boot_screen");
-    let log = fs.readFileSync(path.join(__dirname, "assets", "misc", "boot_log.txt")).toString().split('\n');
-
-    function isArchUser() {
-        return require("os").platform() === "linux"
-                && fs.existsSync("/etc/os-release")
-                && fs.readFileSync("/etc/os-release").toString().includes("arch");
-    }
+    const log = _bootLog;
 
     if (typeof log[i] === "undefined") {
-        setTimeout(displayTitleScreen, 300);
+        // Restore audio volume before title screen
+        try { window.audioManager.stdout.volume(0.4); } catch(e) {}
+        setTimeout(displayTitleScreen, 500);
         return;
     }
 
     if (log[i] === "Boot Complete") {
+        // Restore full volume for completion chime
+        try { window.audioManager.stdout.volume(0.4); } catch(e) {}
         window.audioManager.granted.play();
     } else {
+        // Attenuate stdout during rapid streaming to keep overlapping
+        // tails clean; restore to full on section-break pauses.
+        const upcoming = _getNextDelay(i + 1, log);
+        if (upcoming >= 150) {
+            // Next iteration is a long pause — play this line at full volume
+            if (!_bootAudioFullVol) {
+                try { window.audioManager.stdout.volume(0.4); } catch(e) {}
+                _bootAudioFullVol = true;
+            }
+        } else {
+            // Rapid streaming — lower volume so overlapping sounds stay clean
+            if (_bootAudioFullVol) {
+                try { window.audioManager.stdout.volume(0.25); } catch(e) {}
+                _bootAudioFullVol = false;
+            }
+        }
         window.audioManager.stdout.play();
     }
-    bootScreen.innerHTML += log[i]+"<br/>";
+    // insertAdjacentHTML avoids full DOM reparse on each append
+    bootScreen.insertAdjacentHTML('beforeend', log[i] + "<br/>");
     i++;
 
+    // Smooth streaming with stage-based pacing (deliberate, cinematic rhythm)
+    const delay = _getLineDelay(i, log);
+    setTimeout(displayLine, delay);
+}
+
+// Returns the delay (ms) before displaying the next line after line index i
+function _getLineDelay(i, log) {
     switch(true) {
-        case i === 2:
-            bootScreen.innerHTML += `eDEX-UI Kernel version ${electron.remote.app.getVersion()} boot at ${Date().toString()}; root:xnu-1699.22.73~1/RELEASE_X86_64`;
-        case i === 4:
-            setTimeout(displayLine, 500);
-            break;
-        case i > 4 && i < 25:
-            setTimeout(displayLine, 30);
-            break;
-        case i === 25:
-            setTimeout(displayLine, 400);
-            break;
-        case i === 42:
-            setTimeout(displayLine, 300);
-            break;
-        case i > 42 && i < 82:
-            setTimeout(displayLine, 25);
-            break;
-        case i === 83:
-            if (isArchUser())
-                bootScreen.innerHTML += "btw i use arch<br/>";
-            setTimeout(displayLine, 25);
-            break;
-        case i >= log.length-2 && i < log.length:
-            setTimeout(displayLine, 300);
-            break;
-        default:
-            setTimeout(displayLine, Math.pow(1 - (i/1000), 3)*25);
+        case i <= 5:        return 60;    // opening lines — slightly deliberate
+        case i <= 30:       return 18;    // first block — steady stream
+        case i === 31:      return 200;   // section pause
+        case i <= 60:       return 18;    // second block
+        case i === 61:      return 200;   // section pause
+        case i <= 90:       return 18;    // third block
+        case i === 91:      return 200;   // section pause
+        case i <= 120:      return 18;    // fourth block
+        case i < log.length - 1: return 18; // final block
+        default:            return 500;   // end — pause before title screen
     }
 }
 
-// Show "logo" and background grid
+// Peeks at the delay that will follow the line after index i (for volume sync)
+function _getNextDelay(i, log) {
+    return _getLineDelay(i, log);
+}
+
+// Show VYNX ENGINE logo and status screen
 async function displayTitleScreen() {
     let bootScreen = document.getElementById("boot_screen");
     if (bootScreen === null) {
         bootScreen = document.createElement("section");
         bootScreen.setAttribute("id", "boot_screen");
-        bootScreen.setAttribute("style", "z-index: 9999999");
+        bootScreen.style.zIndex = "9999999";
         document.body.appendChild(bootScreen);
     }
     bootScreen.innerHTML = "";
     window.audioManager.theme.play();
 
-    await _delay(400);
-
-    document.body.setAttribute("class", "");
-    bootScreen.setAttribute("class", "center");
-    bootScreen.innerHTML = "<h1>eDEX-UI</h1>";
-    let title = document.querySelector("section > h1");
-
-    await _delay(200);
-
-    document.body.setAttribute("class", "solidBackground");
-
-    await _delay(100);
-
-    title.setAttribute("style", `background-color: rgb(${window.theme.r}, ${window.theme.g}, ${window.theme.b});border-bottom: 5px solid rgb(${window.theme.r}, ${window.theme.g}, ${window.theme.b});`);
-
-    await _delay(300);
-
-    title.setAttribute("style", `border: 5px solid rgb(${window.theme.r}, ${window.theme.g}, ${window.theme.b});`);
-
-    await _delay(100);
-
-    title.setAttribute("style", "");
-    title.setAttribute("class", "glitch");
-
     await _delay(500);
 
     document.body.setAttribute("class", "");
-    title.setAttribute("class", "");
-    title.setAttribute("style", `border: 5px solid rgb(${window.theme.r}, ${window.theme.g}, ${window.theme.b});`);
+    bootScreen.setAttribute("class", "center");
 
-    await _delay(1000);
+    // ASCII logo + status screen
+    const version = electron.remote.app.getVersion();
+    bootScreen.innerHTML = `<div class="vynx-boot-container">
+        <pre class="vynx-ascii-logo">
+ ██╗   ██╗██╗   ██╗███╗   ██╗██╗  ██╗
+ ██║   ██║╚██╗ ██╔╝████╗  ██║╚██╗██╔╝
+ ██║   ██║ ╚████╔╝ ██╔██╗ ██║ ╚███╔╝
+ ╚██╗ ██╔╝  ╚██╔╝  ██║╚██╗██║ ██╔██╗
+  ╚████╔╝    ██║   ██║ ╚████║██╔╝ ██╗
+   ╚═══╝     ╚═╝   ╚═╝  ╚═══╝╚═╝  ╚═╝
+        <span class="vynx-engine-label">E N G I N E</span></pre>
+        <div class="vynx-status-panel">
+            <div class="vynx-status-line"><span class="vynx-status-key">Runtime Status</span><span class="vynx-status-val vynx-ok">READY</span></div>
+            <div class="vynx-status-line"><span class="vynx-status-key">Terminal Status</span><span class="vynx-status-val vynx-ok">ACTIVE</span></div>
+            <div class="vynx-status-line"><span class="vynx-status-key">Integrity Status</span><span class="vynx-status-val vynx-ok">VERIFIED</span></div>
+            <div class="vynx-status-line"><span class="vynx-status-key">Version</span><span class="vynx-status-val">${version}</span></div>
+        </div>
+    </div>`;
+
+    let container = document.querySelector(".vynx-boot-container");
+    await _delay(200);
+    container.setAttribute("class", "vynx-boot-container vynx-visible");
+
+    await _delay(600);
+
+    // Glitch flash
+    container.setAttribute("class", "vynx-boot-container vynx-visible vynx-glitch");
+    await _delay(200);
+    container.setAttribute("class", "vynx-boot-container vynx-visible");
+
+    await _delay(800);
+
     if (window.term) {
         bootScreen.remove();
         return true;
@@ -459,11 +482,11 @@ async function initUI() {
     let shellContainer = document.getElementById("main_shell");
     shellContainer.innerHTML += `
         <ul id="main_shell_tabs">
-            <li id="shell_tab0" onclick="window.focusShellTab(0);" class="active"><p>MAIN SHELL</p></li>
-            <li id="shell_tab1" onclick="window.focusShellTab(1);"><p>EMPTY</p></li>
-            <li id="shell_tab2" onclick="window.focusShellTab(2);"><p>EMPTY</p></li>
-            <li id="shell_tab3" onclick="window.focusShellTab(3);"><p>EMPTY</p></li>
-            <li id="shell_tab4" onclick="window.focusShellTab(4);"><p>EMPTY</p></li>
+            <li id="shell_tab0"  class="active"><p>MAIN SHELL</p></li>
+            <li id="shell_tab1" ><p>EMPTY</p></li>
+            <li id="shell_tab2" ><p>EMPTY</p></li>
+            <li id="shell_tab3" ><p>EMPTY</p></li>
+            <li id="shell_tab4" ><p>EMPTY</p></li>
         </ul>
         <div id="main_shell_innercontainer">
             <pre id="terminal0" class="active"></pre>
@@ -472,6 +495,12 @@ async function initUI() {
             <pre id="terminal3"></pre>
             <pre id="terminal4"></pre>
         </div>`;
+    // Attach tab click handlers via addEventListener (CSP-safe)
+    for (let t = 0; t <= 4; t++) {
+        document.getElementById("shell_tab" + t).addEventListener("click", (function(idx) {
+            return function() { window.focusShellTab(idx); };
+        })(t));
+    }
     window.term = {
         0: new Terminal({
             role: "client",
@@ -487,7 +516,7 @@ async function initUI() {
     window.onmouseup = e => {
         if (window.keyboard.linkedToTerm) window.term[window.currentTerm].term.focus();
     };
-    window.term[0].term.writeln("\033[1m"+`Welcome to eDEX-UI v${electron.remote.app.getVersion()} - Electron v${process.versions.electron}`+"\033[0m");
+    window.term[0].term.writeln("\033[1m"+`Welcome to Vynx Engine v${electron.remote.app.getVersion()} - Electron v${process.versions.electron}`+"\033[0m");
 
     await _delay(100);
 
@@ -802,7 +831,7 @@ window.openSettings = async () => {
             {label: "Open in External Editor", action:`electron.shell.openPath('${settingsFile}');electronWin.minimize();`},
             {label: "Save to Disk", action: "window.writeSettingsFile()"},
             {label: "Reload UI", action: "window.location.reload(true);"},
-            {label: "Restart eDEX", action: "electron.remote.app.relaunch();electron.remote.app.quit();"}
+            {label: "Restart Engine", action: "electron.remote.app.relaunch();electron.remote.app.quit();"}
         ]
     }, () => {
         // Link the keyboard back to the terminal

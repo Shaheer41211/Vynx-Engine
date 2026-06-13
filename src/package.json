@@ -1,8 +1,8 @@
 {
-  "name": "edex-ui",
-  "productName": "eDEX-UI",
+  "name": "vynx-engine",
+  "productName": "Vynx Engine",
   "version": "2.2.8",
-  "description": "eDEX-UI sci-fi interface",
+  "description": "Vynx Engine sci-fi interface",
   "keywords": [
     "desktop",
     "sci-fi",
@@ -24,6 +24,7 @@
   "homepage": "https://github.com/GitSquared/edex-ui#readme",
   "dependencies": {
     "@electron/remote": "^1.2.2",
+    "@homebridge/node-pty-prebuilt-multiarch": "0.11.8",
     "augmented-ui": "^1.1.2",
     "color": "3.2.1",
     "geolite2-redist": "^2.0.4",
@@ -31,7 +32,6 @@
     "maxmind": "4.3.2",
     "mime-types": "^2.1.33",
     "nanoid": "3.1.30",
-    "node-pty": "0.10.1",
     "pdfjs-dist": "2.11.338",
     "pretty-bytes": "5.6.0",
     "shell-env": "3.0.1",

@@ -21,6 +21,51 @@ body.solidBackground {
     background: var(--color_light_black);
 }
 
+/* Subtle scanline overlay — static for zero GPU cost */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999999;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.04) 0px,
+        rgba(0, 0, 0, 0.04) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    /* Static overlay — no animation needed, avoids constant repaints */
+}
+
+/* Subtle screen flicker */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999998;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 60%,
+        rgba(0, 0, 0, 0.25) 100%
+    );
+    will-change: opacity;
+    animation: subtleFlicker 12s ease-in-out infinite;
+}
+
+@keyframes subtleFlicker {
+    0%   { opacity: 0.97; }
+    50%  { opacity: 1; }
+    100% { opacity: 0.97; }
+}
+
 ::-webkit-scrollbar {
     width: 8px;
 }

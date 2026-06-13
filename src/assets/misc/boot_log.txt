@@ -1,85 +1,117 @@
-Welcome to eDEX-UI!
-vm_page_bootstrap: 987323 free pages and 53061 wired pages
-kext submap [0xffffff7f8072e000 - 0xffffff8000000000], kernel text [0xffffff8000200000 - 0xffffff800072e000]
-zone leak detection enabled
-standard timeslicing quantum is 10000 us
-mig_table_max_displ = 72
-TSC Deadline Timer supported and enabled
-eDEXACPICPU: ProcessorId=1 LocalApicId=0 Enabled
-eDEXACPICPU: ProcessorId=2 LocalApicId=2 Enabled
-eDEXACPICPU: ProcessorId=3 LocalApicId=1 Enabled
-eDEXACPICPU: ProcessorId=4 LocalApicId=3 Enabled
-eDEXACPICPU: ProcessorId=5 LocalApicId=255 Disabled
-eDEXACPICPU: ProcessorId=6 LocalApicId=255 Disabled
-eDEXACPICPU: ProcessorId=7 LocalApicId=255 Disabled
-eDEXACPICPU: ProcessorId=8 LocalApicId=255 Disabled
-calling mpo_policy_init for TMSafetyNet
-Security policy loaded: Safety net for Rollback (TMSafetyNet)
-calling mpo_policy_init for Sandbox
-Security policy loaded: Seatbelt sandbox policy (Sandbox)
-calling mpo_policy_init for Quarantine
-Security policy loaded: Quarantine policy (Quarantine)
-Copyright (c) 1982, 1986, 1989, 1991, 1993, 2015
-The Regents of the University of Adelaide. All rights reserved.
-
-HN_ Framework successfully initialized
-using 16384 buffer headers and 10240 cluster IO buffer headers
-IOAPIC: Version 0x20 Vectors 64:87
-ACPI: System State [S0 S3 S4 S5] (S3)
-PFM64 0xf10000000, 0xf0000000
-[ PCI configuration begin ]
-eDEXIntelCPUPowerManagement: Turbo Ratios 0046
-eDEXIntelCPUPowerManagement: (built 13:08:12 Jun 18 2011) initialization complete
-console relocated to 0xf10000000
-PCI configuration changed (bridge=16 device=4 cardbus=0)
-[ PCI configuration end, bridges 12 devices 16 ]
-mbinit: done [64 MB total pool size, (42/21) split]
-Pthread support ABORTS when sync kernel primitives misused
-com.eDEX.eDEXFSCompressionTypeZlib kmod start
-com.eDEX.eDEXTrololoBootScreen kmod start
-com.eDEX.eDEXFSCompressionTypeZlib load succeeded
-com.eDEX.eDEXFSCompressionTypeDataless load succeeded
-
-eDEXIntelCPUPowerManagementClient: ready
-BTCOEXIST off
-wl0: Broadcom BCM4331 802.11 Wireless Controller
-5.100.98.75
-
-FireWire (OHCI) Lucent ID 5901 built-in now active, GUID c82a14fffee4a086; max speed s800.
-rooting via boot-uuid from /chosen: F5670083-AC74-33D3-8361-AC1977EE4AA2
-Waiting on &lt;dict ID=&quot;0&quot;&gt;&lt;key&gt;IOProviderClass&lt;/key&gt;&lt;string ID=&quot;1&quot;&gt;
-IOResources&lt;/string&gt;&lt;key&gt;IOResourceMatch&lt;/key&gt;&lt;string ID=&quot;2&quot;&gt;boot-uuid-media&lt;/string&gt;&lt;/dict&gt;
-Got boot device = IOService:/eDEXACPIPlatformExpert/PCI0@0/eDEXACPIPCI/SATA@1F,2/
-eDEXIntelPchSeriesAHCI/PRT0@0/IOAHCIDevice@0/eDEXAHCIDiskDriver/SarahI@sTheBestDriverIOAHCIBlockStorageDevice/IOBlockStorageDriver/
-eDEX SSD TS128C Media/IOGUIDPartitionScheme/Customer@2
-BSD root: disk0s2, major 14, minor 2
-Kernel is LP64
-IOThunderboltSwitch::i2cWriteDWord - status = 0xe00002ed
-IOThunderboltSwitch::i2cWriteDWord - status = 0x00000000
-IOThunderboltSwitch::i2cWriteDWord - status = 0xe00002ed
-IOThunderboltSwitch::i2cWriteDWord - status = 0xe00002ed
-eDEXUSBMultitouchDriver::checkStatus - received Status Packet, Payload 2: device was reinitialized
-MottIsAScrub::checkstatus - true, Mott::Scrub
-[IOBluetoothHCIController::setConfigState] calling registerService
-AirPort_Brcm4331: Ethernet address e4:ce:8f:46:18:d2
-IO80211Controller::dataLinkLayerAttachComplete():  adding eDEXEFINVRAM notification
-IO80211Interface::efiNVRAMPublished():
-Created virtif 0xffffff800c32ee00 p2p0
-BCM5701Enet: Ethernet address c8:2a:14:57:a4:7a
-Previous Shutdown Cause: 3
-NTFS driver 3.8 [Flags: R/W].
-NTFS volume name BOOTCAMP, version 3.1.
-DSMOS has arrived
-en1: 802.11d country code set to &#039;US&#039;.
-en1: Supported channels 1 2 3 4 5 6 7 8 9 10 11 36 40 44 48 52 56 60 64 100 104 108 112 116 120 124 128 132 136 140 149 153 157 161 165
-m_thebest
-MacAuthEvent en1   Auth result for: 00:60:64:1e:e9:e4  MAC AUTH succeeded
-MacAuthEvent en1   Auth result for: 00:60:64:1e:e9:e4 Unsolicited  Auth
-wlEvent: en1 en1 Link UP
-AirPort: Link Up on en1
-en1: BSSID changed to 00:60:64:1e:e9:e4
-virtual bool IOHIDEventSystemUserClient::initWithTask(task*, void*, UInt32):
-Client task not privileged to open IOHIDSystem for mapping memory (e00002c1)
-
-
+00:00:00 [VYNX ENGINE] Boot sequence initiated
+00:00:00 [vx.core] system.bootstrap()
+00:00:00 [vx.core] alloc_runtime(0x4000)
+00:00:00 [vx.core] runtime.heap_size = 262144 bytes
+00:00:01 [vx.core] kernel.sync()
+00:00:01 [vx.core] Loading Vynx.Core
+00:00:01 [vx.core] core.module.load("vynx.runtime")
+00:00:01 [vx.core] core.module.load("vynx.crypto")
+00:00:01 [vx.core] core.module.load("vynx.io")
+00:00:01 [vx.core] core.registry.init()
+00:00:01 [vx.core] proc:init:core
+00:00:01 [vx.core] core.dispatch("BOOT_INIT")
+00:00:01 [vx.core] vx://core/runtime -> OK
+00:00:01 [vx.core] core.scheduler.start()
+00:00:01 [vx.core] core.scheduler.threads = 8
+00:00:02 [vx.hardware] scanning device tree...
+00:00:02 [vx.hardware] CPU: x86_64 detected
+00:00:02 [vx.hardware] GPU: accelerated renderer available
+00:00:02 [vx.hardware] GPU.ignore_blocklist = true
+00:00:02 [vx.hardware] Memory: mapped 16384MB physical
+00:00:02 [vx.hardware] I/O controller initialized
+00:00:02 [vx.hardware] proc:init:hardware
+00:00:02 [vx.hardware] vx://hardware/bus -> READY
+00:00:02 [vx.hardware] DMA channels allocated: 4
+00:00:02 [vx.hardware] IRQ routing table loaded
+00:00:02 [vx.hardware] ACPI tables parsed (4 entries)
+00:00:03 [vx.filesystem] mounting root filesystem
+00:00:03 [vx.filesystem] fs.type = VynxFS
+00:00:03 [vx.filesystem] fs.mount("/config") -> OK
+00:00:03 [vx.filesystem] fs.mount("/cache") -> OK
+00:00:03 [vx.filesystem] fs.mount("/data") -> OK
+00:00:03 [vx.filesystem] proc:init:filesystem
+00:00:03 [vx.filesystem] vx://fs/root -> MOUNTED
+00:00:03 [vx.filesystem] inode_cache.warmup(2048)
+00:00:03 [vx.filesystem] journal.replay() -> clean
+00:00:03 [vx.filesystem] config.load("settings.json")
+00:00:03 [vx.filesystem] config.load("shortcuts.json")
+00:00:04 [vx.security] initializing security module
+00:00:04 [vx.security] csp.policy.load()
+00:00:04 [vx.security] sandbox.enable()
+00:00:04 [vx.security] context.isolation = true
+00:00:04 [vx.security] proc:init:security
+00:00:04 [vx.security] vx://security/policy -> ENFORCED
+00:00:04 [vx.security] integrity.scan("runtime")
+00:00:04 [vx.security] integrity.scan("modules")
+00:00:04 [vx.security] integrity.hash = SHA256:a7f3c9d1...
+00:00:04 [vx.security] certificate.verify() -> PASS
+00:00:05 [vx.terminal] Loading Vynx.Terminal
+00:00:05 [vx.terminal] terminal.backend.init()
+00:00:05 [vx.terminal] terminal.pty.allocate()
+00:00:05 [vx.terminal] terminal.pty.conpty -> ENABLED
+00:00:05 [vx.terminal] terminal.shell.resolve()
+00:00:05 [vx.terminal] terminal.session.create("main")
+00:00:05 [vx.terminal] proc:init:terminal
+00:00:05 [vx.terminal] vx://terminal/session -> ACTIVE
+00:00:05 [vx.terminal] terminal.buffer.alloc(80x24)
+00:00:05 [vx.terminal] terminal.xterm.bind()
+00:00:05 [vx.terminal] terminal.webgl.attach()
+00:00:05 [vx.terminal] terminal.ligatures.enable()
+00:00:06 [vx.render] Loading Vynx.Render
+00:00:06 [vx.render] renderer.context.create()
+00:00:06 [vx.render] renderer.gpu.accelerate()
+00:00:06 [vx.render] shader.compile("main.vert")
+00:00:06 [vx.render] shader.compile("main.frag")
+00:00:06 [vx.render] shader.link() -> OK
+00:00:06 [vx.render] pipeline.attach()
+00:00:06 [vx.render] proc:init:render
+00:00:06 [vx.render] vx://render/pipeline -> COMPILED
+00:00:06 [vx.render] viewport.set(1920x1080)
+00:00:06 [vx.render] framebuffer.alloc(4)
+00:00:06 [vx.render] compositor.init()
+00:00:06 [vx.render] compositor.layers = 12
+00:00:07 [vx.network] Loading Vynx.Network
+00:00:07 [vx.network] network.stack.init()
+00:00:07 [vx.network] socket.bind("ws://localhost:3000")
+00:00:07 [vx.network] socket.bind("ws://localhost:3002")
+00:00:07 [vx.network] proc:init:network
+00:00:07 [vx.network] vx://network/ws -> BOUND
+00:00:07 [vx.network] network.ping("1.1.1.1") -> 12ms
+00:00:07 [vx.network] network.iface.detect()
+00:00:07 [vx.network] network.route.table.load()
+00:00:07 [vx.network] dns.resolver.cache.init(256)
+00:00:08 [vx.audio] audio.context.create()
+00:00:08 [vx.audio] audio.gain.set(1.0)
+00:00:08 [vx.audio] audio.samples.load(13)
+00:00:08 [vx.audio] proc:init:audio
+00:00:08 [vx.audio] vx://audio/output -> READY
+00:00:08 [vx.input] keyboard.layout.load("en-US")
+00:00:08 [vx.input] keyboard.bindings.load()
+00:00:08 [vx.input] keyboard.tactile.enable()
+00:00:08 [vx.input] proc:init:input
+00:00:08 [vx.input] vx://input/keyboard -> ACTIVE
+00:00:08 [vx.theme] theme.engine.load("tron")
+00:00:08 [vx.theme] theme.fonts.register(4)
+00:00:08 [vx.theme] theme.cssvars.inject()
+00:00:08 [vx.theme] proc:init:theme
+00:00:08 [vx.theme] vx://theme/active -> APPLIED
+00:00:09 [vx.modules] loading system modules...
+00:00:09 [vx.modules] mod:clock -> LOADED
+00:00:09 [vx.modules] mod:sysinfo -> LOADED
+00:00:09 [vx.modules] mod:hardwareInspector -> LOADED
+00:00:09 [vx.modules] mod:cpuinfo -> LOADED
+00:00:09 [vx.modules] mod:ramwatcher -> LOADED
+00:00:09 [vx.modules] mod:toplist -> LOADED
+00:00:09 [vx.modules] mod:netstat -> LOADED
+00:00:09 [vx.modules] mod:globe -> LOADED
+00:00:09 [vx.modules] mod:conninfo -> LOADED
+00:00:09 [vx.modules] proc:init:modules
+00:00:09 [vx.modules] vx://modules/all -> 9/9 READY
+00:00:10 [vx.engine] Validating Runtime
+00:00:10 [vx.engine] runtime.modules.verify() -> PASS
+00:00:10 [vx.engine] runtime.integrity.check()
+00:00:10 [vx.engine] Integrity Check Passed
+00:00:10 [vx.engine] runtime.heap.compact()
+00:00:10 [vx.engine] runtime.gc.threshold = 64MB
+00:00:10 [vx.engine] Engine Online
 Boot Complete
